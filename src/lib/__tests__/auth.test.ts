@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { User } from '@/types';
 
 // Mock Firebase modules
 vi.mock('firebase/auth', () => ({

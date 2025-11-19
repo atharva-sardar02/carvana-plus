@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { Vehicle, Order } from '@/types';
 
 // Mock Firebase modules
 vi.mock('firebase/firestore', () => ({
