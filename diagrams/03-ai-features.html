@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Features - Carvana Plus</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    background: #0f172a;
+    color: white;
+    padding: 20px;
+    margin: 0;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  h1 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 40px;
+    background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+  }
+  .feature-card {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #475569;
+    transition: all 0.3s;
+  }
+  .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    border-color: #667eea;
+  }
+  .feature-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  .feature-icon {
+    font-size: 40px;
+  }
+  .feature-title {
+    font-size: 24px;
+    font-weight: bold;
+  }
+  .feature-badge {
+    background: #8B5CF6;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  .feature-content {
+    line-height: 1.8;
+  }
+  .feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+  }
+  .feature-list li {
+    padding: 10px;
+    margin: 5px 0;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 8px;
+    border-left: 3px solid #667eea;
+  }
+  .feature-list li:before {
+    content: "✨ ";
+    margin-right: 8px;
+  }
+  .flow-diagram {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+    border: 1px solid #475569;
+  }
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    padding: 10px;
+    background: rgba(59, 130, 246, 0.1);
+    border-radius: 6px;
+  }
+  .flow-arrow {
+    text-align: center;
+    font-size: 20px;
+    color: #667eea;
+  }
+  .code-block {
+    background: #000;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    margin: 15px 0;
+    border: 1px solid #333;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🤖 AI-Powered Features in Carvana Plus</h1>
+  
+  <div class="features">
+    <!-- Feature 1: AI Chatbot -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <div class="feature-icon">💬</div>
+        <div>
+          <div class="feature-title">AI Chatbot Assistant</div>
+          <div class="feature-badge">OpenAI GPT-3.5</div>
+        </div>
+      </div>
+      <div class="feature-content">
+        <p><strong>Conversational vehicle discovery powered by AI</strong></p>
+        <ul class="feature-list">
+          <li>Answer questions about any vehicle in inventory</li>
+          <li>Recommend vehicles based on budget & preferences</li>
+          <li>Compare multiple vehicles side-by-side</li>
+          <li>Explain specifications and features</li>
+          <li>Embedded vehicle cards with quick actions</li>
+        </ul>
+        
+        <div class="flow-diagram">
+          <div style="font-weight: bold; margin-bottom: 10px;">💡 How it works:</div>
+          <div class="flow-step">1️⃣ User asks question in chat</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">2️⃣ Load all vehicles from Firestore</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">3️⃣ Format inventory as context</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">4️⃣ Send to OpenAI with conversation history</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">5️⃣ AI analyzes and recommends vehicles</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">6️⃣ Extract vehicle references</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">7️⃣ Display response + embedded vehicle cards</div>
+        </div>
+        
+        <div class="code-block">
+          <div>Example User Query:</div>
+          <div style="color: #10B981;">"Show me SUVs under $30,000"</div>
+          <br>
+          <div>AI Response:</div>
+          <div style="color: #3B82F6;">"I found 3 great SUVs in your budget:<br>
+          • 2020 Honda CR-V - $28,500<br>
+          • 2019 Toyota RAV4 - $26,900<br>
+          • 2021 Mazda CX-5 - $29,800<br>
+          [Vehicle cards embedded]"</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Feature 2: AI Relevance Sorting -->
+    <div class="feature-card">
+      <div class="feature-header">
+        <div class="feature-icon">🎯</div>
+        <div>
+          <div class="feature-title">Smart Relevance Sorting</div>
+          <div class="feature-badge">Hybrid AI + Algorithm</div>
+        </div>
+      </div>
+      <div class="feature-content">
+        <p><strong>Personalized vehicle recommendations based on your behavior</strong></p>
+        <ul class="feature-list">
+          <li>Tracks viewed vehicles automatically</li>
+          <li>Learns from search history & filters</li>
+          <li>Analyzes favorited vehicles</li>
+          <li>AI scoring with algorithmic fallback</li>
+          <li>Real-time personalization</li>
+        </ul>
+        
+        <div class="flow-diagram">
+          <div style="font-weight: bold; margin-bottom: 10px;">💡 Tracking & Scoring:</div>
+          <div class="flow-step">📊 Auto-track: Views, Searches, Favorites</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">💾 Store in Firestore user preferences</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">🔄 User sorts by "Relevance"</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">🤖 Try OpenAI scoring first</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">⚖️ Fallback to weighted algorithm if needed</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">🎯 Sort vehicles by score (0-100)</div>
+        </div>
+        
+        <div class="code-block">
+          <div>Scoring Algorithm:</div>
+          <div style="color: #F59E0B;">Make Match: 30%</div>
+          <div style="color: #EC4899;">Body Style: 20%</div>
+          <div style="color: #8B5CF6;">Price Range: 20%</div>
+          <div style="color: #10B981;">Favorites Similarity: 25%</div>
+          <div style="color: #3B82F6;">Search History: 5%</div>
+          <div style="margin-top: 10px; color: #fff; font-weight: bold;">= Total Score (0-100)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div style="text-align: center; margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px;">
+    <h2 style="margin: 0 0 10px 0;">🚀 Both AI Features Are Live!</h2>
+    <p style="margin: 0; font-size: 18px;">Visit https://carvana-plus.web.app to experience AI-powered vehicle discovery</p>
+  </div>
+</div>
+</body>
+</html>

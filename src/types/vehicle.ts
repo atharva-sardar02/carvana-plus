@@ -3,6 +3,7 @@ export interface Vehicle {
   make: string;
   model: string;
   year: number;
+  trim?: string;
   price: number;
   mileage: number;
   exteriorColor: string;
@@ -10,7 +11,9 @@ export interface Vehicle {
   transmission: 'Automatic' | 'Manual' | 'CVT';
   fuelType: 'Gasoline' | 'Diesel' | 'Electric' | 'Hybrid' | 'Plug-in Hybrid';
   driveType: 'FWD' | 'RWD' | 'AWD' | '4WD';
+  drivetrain?: string; // Alias for driveType as string
   bodyType: 'Sedan' | 'SUV' | 'Truck' | 'Coupe' | 'Convertible' | 'Wagon' | 'Van' | 'Hatchback';
+  bodyStyle?: string; // Alias for bodyType as string
   engine: string;
   vin: string;
   stockNumber: string;
@@ -20,6 +23,8 @@ export interface Vehicle {
   features: string[];
   images: string[];
   status: 'available' | 'sold' | 'pending';
+  condition?: 'new' | 'used' | 'certified';
+  featured?: boolean;
   location?: string;
   createdAt: Date;
   updatedAt: Date;

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Purchase Flow - Carvana Plus</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    margin: 0;
+  }
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  }
+  h1 {
+    text-align: center;
+    color: #4F46E5;
+    margin-bottom: 40px;
+  }
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 10px;
+    border-left: 5px solid #4F46E5;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .step:hover {
+    transform: translateX(10px);
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+  }
+  .step-number {
+    background: #4F46E5;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .step-content {
+    flex: 1;
+  }
+  .step-title {
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 5px;
+  }
+  .step-desc {
+    font-size: 14px;
+    color: #666;
+  }
+  .step-icon {
+    font-size: 30px;
+    flex-shrink: 0;
+  }
+  .highlight {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    text-align: center;
+    font-weight: bold;
+  }
+  .ai-badge {
+    background: #8B5CF6;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-left: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🛒 Complete Purchase Flow</h1>
+  
+  <div class="flow">
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <div class="step-title">Browse Inventory</div>
+        <div class="step-desc">User visits homepage and browses featured vehicles or inventory page</div>
+      </div>
+      <div class="step-icon">🏠</div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <div class="step-title">Apply Filters & Search</div>
+        <div class="step-desc">Filter by make, price, year, body style - Search history tracked automatically</div>
+      </div>
+      <div class="step-icon">🔍</div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <div class="step-title">Sort Results <span class="ai-badge">AI POWERED</span></div>
+        <div class="step-desc">Sort by price, year, mileage, or personalized relevance (OpenAI + Algorithm)</div>
+      </div>
+      <div class="step-icon">🎯</div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <div class="step-title">View Vehicle Details</div>
+        <div class="step-desc">View tracked automatically - Image gallery, specs, contact form, add to favorites</div>
+      </div>
+      <div class="step-icon">🚗</div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <div class="step-title">Chat with AI Assistant <span class="ai-badge">AI CHATBOT</span></div>
+        <div class="step-desc">Ask questions, get recommendations, compare vehicles using conversational AI</div>
+      </div>
+      <div class="step-icon">💬</div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">6</div>
+      <div class="step-content">
+        <div class="step-title">Add to Cart</div>
+        <div class="step-desc">Add selected vehicle to shopping cart (persisted in localStorage)</div>
+      </div>
+      <div class="step-icon">🛒</div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">7</div>
+      <div class="step-content">
+        <div class="step-title">Checkout - Step 1: Contact Info</div>
+        <div class="step-desc">Enter name, email, phone with validation</div>
+      </div>
+      <div class="step-icon">📝</div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">8</div>
+      <div class="step-content">
+        <div class="step-title">Checkout - Step 2: Delivery Address</div>
+        <div class="step-desc">Enter street, city, state, zip code</div>
+      </div>
+      <div class="step-icon">🏠</div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">9</div>
+      <div class="step-content">
+        <div class="step-title">Checkout - Step 3: Payment (Mock)</div>
+        <div class="step-desc">Select financing option - Demo payment processing</div>
+      </div>
+      <div class="step-icon">💳</div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">10</div>
+      <div class="step-content">
+        <div class="step-title">Order Created</div>
+        <div class="step-desc">Order saved to Firestore, cart cleared, confirmation email (simulated)</div>
+      </div>
+      <div class="step-icon">✅</div>
+    </div>
+  </div>
+  
+  <div class="highlight">
+    🎉 Purchase Complete! Order can be viewed in "My Orders" page
+  </div>
+</div>
+</body>
+</html>

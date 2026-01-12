@@ -23,22 +23,33 @@ export const signUpWithEmail = async (
   password: string,
   displayName?: string
 ): Promise<FirebaseUser> => {
-  const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-  const user = userCredential.user;
+  try {
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    const user = userCredential.user;
 
-  // Update profile with display name
-  if (displayName) {
-    await updateProfile(user, { displayName });
+    // Update profile with display name
+    if (displayName) {
+      await updateProfile(user, { displayName });
+    }
+
+    // Create user document in Firestore
+    try {
+      await createUserDocument(user.uid, {
+        email,
+        displayName: displayName || null,
+        role: 'customer',
+      });
+    } catch (firestoreError) {
+      console.error('Failed to create user document in Firestore:', firestoreError);
+      // User auth account created but Firestore doc failed
+      // You can still use the app, but some features may not work
+    }
+
+    return user;
+  } catch (error) {
+    console.error('Sign up error:', error);
+    throw error;
   }
-
-  // Create user document in Firestore
-  await createUserDocument(user.uid, {
-    email,
-    displayName: displayName || null,
-    role: 'customer',
-  });
-
-  return user;
 };
 
 /**
@@ -56,21 +67,34 @@ export const signInWithEmail = async (
  * Sign in with Google
  */
 export const signInWithGoogle = async (): Promise<FirebaseUser> => {
-  const userCredential = await signInWithPopup(auth, googleProvider);
-  const user = userCredential.user;
+  try {
+    const userCredential = await signInWithPopup(auth, googleProvider);
+    const user = userCredential.user;
 
-  // Check if user document exists, if not create it
-  const userDoc = await getDoc(doc(db, 'users', user.uid));
-  if (!userDoc.exists()) {
-    await createUserDocument(user.uid, {
-      email: user.email!,
-      displayName: user.displayName,
-      photoURL: user.photoURL,
-      role: 'customer',
-    });
+    // Check if user document exists, if not create it
+    try {
+      const userDoc = await getDoc(doc(db, 'users', user.uid));
+      if (!userDoc.exists()) {
+        await createUserDocument(user.uid, {
+          email: user.email!,
+          displayName: user.displayName,
+          photoURL: user.photoURL,
+          role: 'customer',
+        });
+        console.log('User document created successfully in Firestore');
+      } else {
+        console.log('User document already exists in Firestore');
+      }
+    } catch (firestoreError) {
+      console.error('Failed to create/check user document in Firestore:', firestoreError);
+      // Continue anyway - user can still authenticate
+    }
+
+    return user;
+  } catch (error) {
+    console.error('Google sign in error:', error);
+    throw error;
   }
-
-  return user;
 };
 
 /**
@@ -100,21 +124,28 @@ const createUserDocument = async (
   }
 ): Promise<void> => {
   const now = Timestamp.now();
-  const userDoc: Omit<User, 'createdAt' | 'updatedAt'> & {
-    createdAt: Timestamp;
-    updatedAt: Timestamp;
-  } = {
+  
+  // Only include defined fields (Firestore doesn't accept undefined)
+  const userDoc: any = {
     uid,
     email: data.email,
-    displayName: data.displayName || undefined,
-    photoURL: data.photoURL || undefined,
     role: data.role,
     favorites: [],
     createdAt: now,
     updatedAt: now,
   };
 
+  // Only add optional fields if they have values
+  if (data.displayName !== undefined && data.displayName !== null) {
+    userDoc.displayName = data.displayName;
+  }
+  
+  if (data.photoURL !== undefined && data.photoURL !== null) {
+    userDoc.photoURL = data.photoURL;
+  }
+
   await setDoc(doc(db, 'users', uid), userDoc);
+  console.log('✅ User document created in Firestore:', uid);
 };
 
 /**

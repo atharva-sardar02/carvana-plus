@@ -9,6 +9,7 @@ import {
   query,
   where,
   orderBy,
+  limit as limitQuery,
   Timestamp,
   QueryConstraint,
 } from 'firebase/firestore';
@@ -52,6 +53,63 @@ export const getAllVehicles = async (): Promise<Vehicle[]> => {
       updatedAt: convertTimestamp(data.updatedAt),
     } as Vehicle;
   });
+};
+
+/**
+ * Get vehicles with limit
+ */
+export const getVehicles = async (limit?: number): Promise<Vehicle[]> => {
+  const vehiclesRef = collection(db, COLLECTIONS.VEHICLES);
+  const constraints: QueryConstraint[] = [
+    where('status', '==', 'available'),
+    orderBy('createdAt', 'desc')
+  ];
+  
+  if (limit) {
+    constraints.push(limitQuery(limit));
+  }
+  
+  const q = query(vehiclesRef, ...constraints);
+  const snapshot = await getDocs(q);
+
+  let docs = snapshot.docs.map((doc) => {
+    const data = doc.data();
+    return {
+      ...data,
+      id: doc.id,
+      createdAt: convertTimestamp(data.createdAt),
+      updatedAt: convertTimestamp(data.updatedAt),
+    } as Vehicle;
+  });
+
+  return docs;
+};
+
+/**
+ * Search vehicles by make or model
+ */
+export const searchVehicles = async (searchQuery: string): Promise<Vehicle[]> => {
+  const vehiclesRef = collection(db, COLLECTIONS.VEHICLES);
+  const q = query(vehiclesRef, where('status', '==', 'available'));
+  const snapshot = await getDocs(q);
+
+  const vehicles = snapshot.docs.map((doc) => {
+    const data = doc.data();
+    return {
+      ...data,
+      id: doc.id,
+      createdAt: convertTimestamp(data.createdAt),
+      updatedAt: convertTimestamp(data.updatedAt),
+    } as Vehicle;
+  });
+
+  // Client-side filtering for search
+  const lowerQuery = searchQuery.toLowerCase();
+  return vehicles.filter(v => 
+    v.make.toLowerCase().includes(lowerQuery) ||
+    v.model.toLowerCase().includes(lowerQuery) ||
+    (v.trim && v.trim.toLowerCase().includes(lowerQuery))
+  );
 };
 
 /**
@@ -189,6 +247,40 @@ export const getOrdersByUserId = async (userId: string): Promise<Order[]> => {
 };
 
 /**
+ * Get all orders (admin)
+ */
+export const getAllOrders = async (): Promise<Order[]> => {
+  const ordersRef = collection(db, COLLECTIONS.ORDERS);
+  const q = query(ordersRef, orderBy('createdAt', 'desc'));
+  const snapshot = await getDocs(q);
+
+  return snapshot.docs.map((doc) => {
+    const data = doc.data();
+    return {
+      ...data,
+      id: doc.id,
+      createdAt: convertTimestamp(data.createdAt),
+      updatedAt: convertTimestamp(data.updatedAt),
+    } as Order;
+  });
+};
+
+/**
+ * Update order
+ */
+export const updateOrder = async (
+  orderId: string,
+  updates: Partial<Omit<Order, 'id' | 'createdAt'>>
+): Promise<void> => {
+  const orderRef = doc(db, COLLECTIONS.ORDERS, orderId);
+  const updateData = {
+    ...updates,
+    updatedAt: Timestamp.now(),
+  };
+  await updateDoc(orderRef, updateData);
+};
+
+/**
  * Get order by ID
  */
 export const getOrderById = async (id: string): Promise<Order | null> => {
@@ -222,6 +314,35 @@ export const createInquiry = async (
 
   const docRef = await addDoc(collection(db, COLLECTIONS.INQUIRIES), inquiryWithTimestamp);
   return docRef.id;
+};
+
+/**
+ * Get all inquiries (admin)
+ */
+export const getAllInquiries = async (): Promise<Inquiry[]> => {
+  const inquiriesRef = collection(db, COLLECTIONS.INQUIRIES);
+  const q = query(inquiriesRef, orderBy('createdAt', 'desc'));
+  const snapshot = await getDocs(q);
+
+  return snapshot.docs.map((doc) => {
+    const data = doc.data();
+    return {
+      ...data,
+      id: doc.id,
+      createdAt: convertTimestamp(data.createdAt),
+    } as Inquiry;
+  });
+};
+
+/**
+ * Update inquiry
+ */
+export const updateInquiry = async (
+  inquiryId: string,
+  updates: Partial<Omit<Inquiry, 'id' | 'createdAt'>>
+): Promise<void> => {
+  const inquiryRef = doc(db, COLLECTIONS.INQUIRIES, inquiryId);
+  await updateDoc(inquiryRef, updates);
 };
 
 /**

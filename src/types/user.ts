@@ -1,3 +1,33 @@
+export interface ViewedVehicle {
+  vehicleId: string;
+  viewedAt: Date;
+  count: number;
+}
+
+export interface SearchHistory {
+  searchQuery?: string;
+  filters: {
+    make?: string;
+    bodyStyle?: string;
+    minPrice?: number;
+    maxPrice?: number;
+    minYear?: number;
+    maxYear?: number;
+  };
+  timestamp: Date;
+}
+
+export interface UserPreferences {
+  viewedVehicles: ViewedVehicle[];
+  searchHistory: SearchHistory[];
+  preferredMakes: string[];
+  preferredBodyStyles: string[];
+  priceRange?: {
+    min: number;
+    max: number;
+  };
+}
+
 export interface User {
   uid: string;
   email: string;
@@ -6,6 +36,7 @@ export interface User {
   phoneNumber?: string;
   role: 'customer' | 'admin';
   favorites: string[]; // Array of vehicle IDs
+  preferences?: UserPreferences;
   createdAt: Date;
   updatedAt: Date;
 }

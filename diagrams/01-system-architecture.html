@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>System Architecture - Carvana Plus</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    background: #f5f5f5; 
+    padding: 20px;
+    margin: 0;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  h1 {
+    text-align: center;
+    color: #4F46E5;
+    margin-bottom: 30px;
+  }
+  .architecture {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .layer {
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    background: #fafafa;
+  }
+  .layer-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+  }
+  .components {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .component {
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    transition: transform 0.2s;
+    cursor: pointer;
+  }
+  .component:hover {
+    transform: scale(1.05);
+  }
+  .frontend { background: #4F46E5; color: white; }
+  .state { background: #3B82F6; color: white; }
+  .services { background: #10B981; color: white; }
+  .backend { background: #F59E0B; color: white; }
+  .external { background: #8B5CF6; color: white; }
+  .arrow {
+    text-align: center;
+    font-size: 24px;
+    color: #666;
+    margin: 10px 0;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend-color {
+    width: 30px;
+    height: 20px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🏗️ Carvana Plus - System Architecture</h1>
+  
+  <div class="architecture">
+    <!-- Frontend Layer -->
+    <div class="layer">
+      <div class="layer-title">📱 Frontend Layer (React + TypeScript)</div>
+      <div class="components">
+        <div class="component frontend">Pages</div>
+        <div class="component frontend">Components</div>
+        <div class="component frontend">UI Library (ShadCN)</div>
+        <div class="component frontend">Custom Hooks</div>
+      </div>
+    </div>
+    
+    <div class="arrow">⬇️</div>
+    
+    <!-- State Management -->
+    <div class="layer">
+      <div class="layer-title">🔄 State Management (Context API)</div>
+      <div class="components">
+        <div class="component state">Auth Context</div>
+        <div class="component state">Cart Context</div>
+        <div class="component state">Favorites Context</div>
+        <div class="component state">Chat Context</div>
+      </div>
+    </div>
+    
+    <div class="arrow">⬇️</div>
+    
+    <!-- Services Layer -->
+    <div class="layer">
+      <div class="layer-title">⚙️ Services Layer</div>
+      <div class="components">
+        <div class="component services">Firestore Service</div>
+        <div class="component services">Auth Service</div>
+        <div class="component services">Storage Service</div>
+        <div class="component services">Chatbot Service</div>
+        <div class="component services">Relevance Service</div>
+      </div>
+    </div>
+    
+    <div class="arrow">⬇️</div>
+    
+    <!-- Backend Layer -->
+    <div class="layer">
+      <div class="layer-title">🔥 Firebase Backend</div>
+      <div class="components">
+        <div class="component backend">Authentication</div>
+        <div class="component backend">Cloud Firestore</div>
+        <div class="component backend">Storage</div>
+        <div class="component backend">Hosting</div>
+      </div>
+    </div>
+    
+    <div class="arrow">🔗</div>
+    
+    <!-- External APIs -->
+    <div class="layer">
+      <div class="layer-title">🤖 External APIs</div>
+      <div class="components">
+        <div class="component external">OpenAI GPT-3.5</div>
+        <div class="component external">AI Chatbot</div>
+        <div class="component external">Relevance Scoring</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="legend">
+    <h3 style="width: 100%; margin-top: 0;">Legend:</h3>
+    <div class="legend-item">
+      <div class="legend-color frontend"></div>
+      <span>Frontend Components</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color state"></div>
+      <span>State Management</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color services"></div>
+      <span>Service Layer</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color backend"></div>
+      <span>Firebase Backend</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color external"></div>
+      <span>External APIs</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
